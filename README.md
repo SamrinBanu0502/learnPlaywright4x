@@ -1,8 +1,11 @@
 # Learn Playwright 4x
 
-A collection of small TypeScript examples for learning Playwright browser
-automation. The examples cover Playwright Test fixtures, browser contexts, and
-the lower-level browser/context/page APIs.
+This repository contains Playwright exercises for learning browser automation
+with TypeScript. The lessons progress from basic browser setup to test
+annotations, code generation, browser customization, and page navigation.
+
+The HTML file inside `tests/05_TTC_Locators/` is a visual design sample and is
+not part of the Playwright exercise documentation.
 
 ## Setup
 
@@ -11,19 +14,314 @@ npm install
 npx playwright install chromium
 ```
 
-## Examples
+## Exercise Lessons Learned
 
-| File | What it demonstrates |
-| --- | --- |
-| [`tests/01_example.spec.ts`](tests/01_example.spec.ts) | A Playwright Test using the built-in `page` fixture to open `playwright.dev` and assert that the page title contains `Playwright`. |
-| [`tests/02_multi_context.ts`](tests/02_multi_context.ts) | Launching one Chromium browser and creating separate admin and viewer browser contexts, each with its own page. This illustrates context isolation; it does not yet navigate or make assertions. |
-| [`tests/03_normal_pw.ts`](tests/03_normal_pw.ts) | Using the Playwright library directly: launch Chromium, create a context and page, open `example.com`, read the title, and close the page, context, and browser in order. The `run` function is defined but is not called in this file. |
-| [`tests/04_TTAVerify.spec.ts`](tests/04_TTAVerify.spec.ts) | A Playwright Test using the `page` fixture to open the SDET Academy page. |
+### 1. Playwright Basic
 
-## Run the Playwright Test examples
+#### `01_example.spec.ts` - Basic Test Fixture and Assertion
 
-The configured test directory is `tests`, and the default test pattern discovers
-the `.spec.ts` files. Run both test examples with:
+The test uses the built-in `page` fixture supplied by Playwright Test. It
+navigates to `https://playwright.dev/` and uses:
+
+```ts
+await expect(page).toHaveTitle(/Playwright/)
+```
+
+The regular expression checks that the page title contains `Playwright`.
+This introduces the complete test pattern: define a test, perform a browser
+action, and verify the result with an assertion.
+
+#### `02_multi_context.ts` - Browser and Context Isolation
+
+The exercise launches one Chromium browser, then creates separate admin and
+viewer browser contexts:
+
+- `admincontext` has an `adminPage`.
+- `viewercontext` has a `viewerPage`.
+
+The code comment explains the main idea: **one browser and multiple contexts**.
+Each context is isolated, so cookies, local storage, and other session state
+do not automatically transfer between the admin and viewer users. The exercise
+does not navigate or assert yet; its purpose is to understand the browser,
+context, and page hierarchy.
+
+The comment also notes that browser context and page fixtures are used in
+Playwright Test. In this standalone example, the lower-level API is used
+directly instead.
+
+#### `03_normal_pw.ts` - Lower-Level Browser Lifecycle
+
+This exercise uses `chromium.launch()` directly rather than the Playwright Test
+fixture. It creates a browser, context, and page, navigates to `example.com`,
+reads the title, and closes resources.
+
+The comment near cleanup explains the important order:
+
+1. Close the page.
+2. Close the browser context.
+3. Close the browser.
+
+Closing in this order releases page resources before the context and browser.
+The `run()` function is defined but not called in the file, so it is a reusable
+learning snippet rather than an automatically executing test.
+
+#### `04_TTAVerify.spec.ts` - Website Verification Exercise
+
+The test uses the `page` fixture and the comment `//launch the browser`
+describes the first browser action. `page.goto()` opens the SDET Academy
+website, providing a starting point for a future verification assertion.
+
+The exercise demonstrates that navigation is often the first step in a test,
+and a meaningful assertion should be added after the page has loaded.
+
+**Basic Playwright lesson:** a browser launches Playwright, a context isolates
+the session, a page represents one tab, and a test fixture can create the page
+automatically.
+
+### 2. Test Annotations
+
+#### `06_TTA_Annotation.spec.ts` - Controlling Test Execution
+
+This file demonstrates the main test annotations:
+
+- `test('validate login', ...)` is a normal test.
+- `test.skip()` is used for PayPal checkout because it should never execute.
+- `test.only()` runs only the selected test and ignores the remaining tests.
+  The comment explains that all other test cases are ignored while `only` is
+  active.
+- `test.fail()` documents a known bug by expecting `90` to equal `60`. The
+  test executes, and Playwright records it as an expected failure rather than
+  an unexpected failure.
+- `test.fixme()` marks the upload test as something to fix later.
+- `test.slow()` increases the test timeout and logs `test.info().timeout`.
+- Conditional `test.fixme()` skips the mobile layout test only when
+  `browserName === 'webkit'`, because the comment notes that Safari renders the
+  menu differently.
+
+The comment `//default-90%` notes that normal tests are the default expected
+behavior. Annotation methods should be used intentionally: `test.only()` is
+especially dangerous in committed suites because it hides other tests.
+
+#### `07_DescribeAnnot.spec.ts` - Grouping and Test Status
+
+`test.describe('LOGIN TESTCASES', ...)` wraps related login tests under a
+group name. The comment explains that tests in a describe block are
+**serial by default** and that the block can also be configured for parallel
+execution.
+
+The file also demonstrates:
+
+- `test.fixme()` for a test that needs a future fix.
+- `test.skip()` for a test that should never execute.
+- Multiple login tests grouped under one named section.
+
+The comments explain that `fixme()` means “skip it for now and fix it later,”
+while `skip()` means the test should not execute.
+
+**Annotation lesson:** annotations communicate test intent and control
+execution. They are useful for known bugs, pending work, browser-specific
+limitations, and tests that must remain excluded.
+
+### 3. Playwright Codegen
+
+#### `05_codegen.spec.ts` - Recording and Replaying an Invalid Login
+
+The test opens the TTACart login page, locates the username and password
+fields using `data-test` attributes, fills invalid values, clicks the login
+button, and asserts that the error message contains the expected text.
+
+The comments document the Codegen workflow:
+
+1. Run `npx playwright codegen https://app.thetestingacademy.com/playwright/ttacart/`.
+2. Record actions in the browser.
+3. Add or review the assertion.
+4. Copy the generated code into the test file.
+5. Run the test with `npx playwright test filename.spec.ts --headed`.
+
+The exercise also demonstrates `locator(...).press('Tab')` to move focus and
+the `toContainText()` assertion to verify only the required error text.
+
+#### `codegen_task.spec.ts` - Recording a Valid Login
+
+This exercise records a valid login flow:
+
+1. Open the TTACart application.
+2. Fill the username with `standard_user`.
+3. Fill the password with `tta_secret`.
+4. Click the login button.
+5. Click the `TTACart` header.
+6. Assert that the header contains `TTACart`.
+
+The test demonstrates how Codegen can record interactions, but the generated
+code should still be reviewed for clear locators, meaningful assertions, and
+unnecessary repeated actions.
+
+**Codegen lesson:** Codegen accelerates test creation, but the recorded result
+is a starting point. A maintainable test should use stable locators and verify
+business behavior rather than simply replaying every recorded click.
+
+### 4. Browser Customization
+
+#### `08_bcp.spec.ts` - Direct Browser, Context, and Page Creation
+
+The comments label each stage:
+
+- `//start browser`
+- `//browser context`
+- `//page`
+- `//navigate to url`
+
+The exercise launches Chromium in headed mode, creates a browser context,
+creates a page, navigates to TTACart, and then closes the page, context, and
+browser. This is a lower-level lifecycle example similar to the normal
+Playwright API exercise, but it is stored as a `.spec.ts` file.
+
+#### `09_TTACART_DESKTOP_MOBILE.spec.ts` - Context Configuration
+
+The desktop test creates a context with:
+
+- A `1280 x 720` viewport.
+- Locale `fr-FR`.
+- Timezone `Europe/Paris`.
+- Paris geolocation coordinates.
+- The `geolocation` permission.
+
+The mobile test creates another context with:
+
+- A `375 x 667` viewport.
+- Timezone `America/New_York`.
+- New York geolocation coordinates.
+- The `geolocation` permission.
+
+The comments identify the desktop and mobile sections. `test.slow()` gives
+both scenarios additional execution time. The exercise shows that context
+options can simulate different devices, regions, and browser permissions
+without changing the application code.
+
+**Customization lesson:** browser contexts are the correct place to configure
+locale, timezone, geolocation, permissions, and viewport. These settings
+should be isolated per context so one scenario does not affect another.
+
+### 5. Locators and Navigation
+
+#### `10_TTC_goto.spec.ts` - Navigation Options and Event Sequence
+
+The exercise configures `page.goto()` with:
+
+- `referer: 'https://www.google.com/'`
+- `timeout: 10000`
+- `waitUntil: 'domcontentloaded'`
+- `signal: AbortSignal.timeout(5000)`
+
+The comment explains the navigation sequence:
+
+1. The HTML response is received and can be committed to the DOM.
+2. The `domcontentloaded` event fires.
+3. The `load` event fires.
+4. The `networkidle` event fires.
+
+The comment also explains that `domcontentloaded` is the selected wait state,
+and that `AbortSignal.timeout(5000)` aborts the request if it is not loaded
+within five seconds. The navigation timeout is ten seconds, while the abort
+signal provides a separate five-second limit.
+
+The file comment gives the command for running the exercise:
+
+```bash
+npx playwright test tests/05_TTC_Locators/10_TTC_Locator.spec.ts
+```
+
+The actual filename in this repository is `10_TTC_goto.spec.ts`, so the
+command should use that filename.
+
+#### `11_Project_vwo.spec.ts` - Login Navigation and Locator API
+
+The test opens the Wingify login page using `domcontentloaded`, a four-second
+timeout, and `AbortSignal.timeout(5000)`. It then creates a locator with
+`page.locator('#id')`.
+
+The comment lists the `locator()` API options:
+
+- `has`
+- `hasNot`
+- `hasNotText`
+- `hasText`
+
+These options can narrow a locator by requiring or excluding a child locator
+or text. The exercise provides the locator API shape as a learning note, but
+the `#id` locator is not yet used to perform an action or assertion.
+
+**Navigation and locator lesson:** navigation options control when and how a
+page load completes, while locators identify elements for later actions and
+assertions. A locator should be specific and should be paired with a clear
+interaction or verification.
+
+#### `11.1_task_wing_FreetrialErrVal.spec.ts` - Free-Trial Error Validation
+
+This exercise validates the Wingify free-trial form:
+
+1. Navigate to `https://wingify.com/free-trial/`.
+2. Locate the email input by its `id`.
+3. Fill it with `samrinbanu0502@gmail.com`.
+4. Click both consent checkboxes by their `id`.
+5. Wait for the form to finish its client-side processing.
+6. Locate the create button with a `data-qa` attribute.
+7. Click the button only when it is enabled.
+8. Read the validation message and verify the business-domain error text.
+
+The exercise uses typed `Locator` variables and `page.locator()` with:
+
+- An `id` selector for the email input and consent checkboxes.
+- A `data-qa` attribute selector for the create button.
+- `.first()` to select the first matching create button.
+- A CSS class selector for the validation message.
+
+The `isEnabled()` check prevents the click when the button is disabled.
+`textContent()` reads the error message, and `expect(...).toContain()` checks
+that the response contains the expected text:
+
+```text
+gmail.com doesn't look like a business domain. Please use your business email.
+```
+
+The exercise uses `page.waitForTimeout(5000)` to allow the form to process
+before reading the result. A more maintainable future improvement would use a
+Playwright condition or assertion to wait for the message instead of a fixed
+timeout.
+
+**Free-trial validation lesson:** combine stable selectors, typed locators,
+enabled-state checks, and explicit assertions to verify a form's error
+behavior. Prefer event-based waits over fixed delays whenever the application
+allows it.
+
+#### `11.2_task_cura.spec.ts` - Login and Appointment Navigation
+
+This exercise opens the Katalon CURA demo, clicks the appointment button,
+fills the username and password, and clicks the login button. It uses XPath
+selectors for the link, input fields, and login button.
+
+The exercise demonstrates:
+
+- Navigating to an application before interacting with it.
+- Using XPath selectors with `page.locator()`.
+- Filling username and password fields.
+- Clicking a login button.
+- Logging the page's `h2` locator for inspection.
+
+The current test does not yet assert that login succeeded or that the
+appointment page is visible. A maintainable next step would use a stable
+selector and an assertion such as `toBeVisible()` for the appointment heading.
+
+**CURA lesson:** an automation flow can navigate and interact with a login
+form, but the test should include an explicit assertion that proves the
+expected page or state was reached.
+
+## Run the Exercises
+
+The configured test directory is `tests`. Playwright discovers files ending in
+`.spec.ts`.
+
+Run all discovered tests:
 
 ```bash
 npx playwright test
@@ -32,15 +330,25 @@ npx playwright test
 Run one test file:
 
 ```bash
-npx playwright test tests/01_example.spec.ts
-npx playwright test tests/04_TTAVerify.spec.ts
+npx playwright test tests/01_PlaywrightBasic/01_example.spec.ts
+npx playwright test tests/03_playwright_codegen/05_codegen.spec.ts
+npx playwright test tests/05_TTC_Locators/10_TTC_goto.spec.ts
 ```
 
-Playwright writes an HTML report after a run. Open it with:
+Run a test in headed mode:
+
+```bash
+npx playwright test tests/03_playwright_codegen/05_codegen.spec.ts --headed
+```
+
+The standalone TypeScript files `02_multi_context.ts`, `03_normal_pw.ts`, and
+`08_bcp.spec.ts` demonstrate lower-level Playwright APIs. They are not all
+discovered as normal test specs unless they are executed as test files.
+
+## Reports
+
+Playwright creates an HTML report after a test run:
 
 ```bash
 npx playwright show-report
 ```
-
-The `02_multi_context.ts` and `03_normal_pw.ts` files are standalone learning
-snippets, not Playwright Test specs, so the test runner does not discover them.

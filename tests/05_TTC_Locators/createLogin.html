@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+    <title>Sign in | fabStar-Samrin</title>
+    <style>
+        :root {
+            --page-bg: #080d19;
+            --panel-bg: #f7f8fc;
+            --panel-border: #d9deea;
+            --heading: #101828;
+            --body-text: #475467;
+            --primary: #5145cd;
+            --primary-hover: #4237b5;
+            --primary-soft: #e9e7ff;
+            --focus: #0f62fe;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: light;
+        }
+
+        body {
+            position: relative;
+            isolation: isolate;
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            overflow-x: hidden;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--white);
+            background:
+                radial-gradient(circle at 12% 14%, rgba(123, 97, 255, 0.62), transparent 29%),
+                radial-gradient(circle at 90% 10%, rgba(0, 225, 255, 0.34), transparent 31%),
+                radial-gradient(circle at 82% 88%, rgba(236, 72, 153, 0.29), transparent 28%),
+                radial-gradient(circle at 24% 92%, rgba(20, 184, 166, 0.18), transparent 25%),
+                linear-gradient(128deg, #050718 0%, #12133a 42%, #081c32 72%, #061019 100%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            z-index: -1;
+            inset: -10%;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.7px);
+            background-position: 0 0, 0 0, 18px 26px;
+            background-size: 64px 64px, 64px 64px, 147px 147px;
+            mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.72) 62%, transparent 100%);
+            animation: background-drift 10s ease-in-out infinite alternate;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            z-index: -1;
+            width: 760px;
+            height: 760px;
+            left: -310px;
+            top: -300px;
+            pointer-events: none;
+            border-radius: 50%;
+            background:
+                conic-gradient(
+                    from 145deg,
+                    rgba(99, 91, 255, 0.42),
+                    rgba(0, 225, 255, 0.12),
+                    rgba(236, 72, 153, 0.30),
+                    rgba(99, 91, 255, 0.42)
+                );
+            filter: blur(70px);
+            opacity: 0.72;
+            animation: aurora-breathe 8s ease-in-out infinite;
+        }
+
+        @keyframes background-drift {
+            from {
+                transform: translate3d(-8px, -6px, 0) scale(1);
+            }
+            to {
+                transform: translate3d(14px, 10px, 0) scale(1.02);
+            }
+        }
+
+        @keyframes aurora-breathe {
+            0%, 100% {
+                transform: scale(0.92) rotate(-8deg);
+                opacity: 0.58;
+            }
+            50% {
+                transform: scale(1.12) rotate(7deg);
+                opacity: 0.86;
+            }
+        }
+
+        .login-shell {
+            position: relative;
+            z-index: 1;
+            width: min(980px, 100%);
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            background: var(--panel-bg);
+            box-shadow:
+                0 28px 80px rgba(0, 0, 0, 0.46),
+                0 2px 8px rgba(0, 0, 0, 0.22);
+        }
+
+        .brand-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px;
+            overflow: hidden;
+            color: var(--white);
+            background:
+                radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.15), transparent 24%),
+                linear-gradient(145deg, #5046d5 0%, #3830aa 55%, #292478 100%);
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            right: -190px;
+            bottom: -180px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 55px rgba(255, 255, 255, 0.035),
+                0 0 0 110px rgba(255, 255, 255, 0.025);
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 750;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.36);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.14);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .brand-copy {
+            position: relative;
+            z-index: 1;
+            max-width: 345px;
+        }
+
+        .brand-copy h2 {
+            margin: 0 0 18px;
+            font-size: clamp(34px, 4vw, 48px);
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+        }
+
+        .brand-copy p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        .login-panel {
+            display: grid;
+            place-items: center;
+            padding: 56px clamp(32px, 6vw, 72px);
+            background: var(--panel-bg);
+        }
+
+        .login-card {
+            width: min(420px, 100%);
+        }
+
+        .login-card h1 {
+            margin: 0 0 10px;
+            color: var(--heading);
+            font-size: clamp(32px, 4vw, 40px);
+            line-height: 1.15;
+            letter-spacing: -0.04em;
+        }
+
+        .subtitle {
+            margin: 0 0 34px;
+            color: var(--body-text);
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #344054;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            height: 54px;
+            padding: 0 16px;
+            border: 1px solid #667085;
+            border-radius: 12px;
+            outline: none;
+            background: var(--white);
+            color: var(--heading);
+            font: inherit;
+            font-size: 16px;
+            transition: border-color 150ms ease, box-shadow 150ms ease;
+        }
+
+        input[type="text"]:hover,
+        input[type="password"]:hover {
+            border-color: #667085;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--focus);
+            box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.18);
+        }
+
+        input::placeholder {
+            color: #667085;
+            opacity: 1;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 4px 0 28px;
+            font-size: 14px;
+        }
+
+        .remember {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            margin: 0;
+            color: #344054;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        input[type="checkbox"]:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
+        }
+
+        .forgot-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: #4037af;
+            font-weight: 700;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+        }
+
+        .forgot-link:hover {
+            color: #30298b;
+        }
+
+        .actions {
+            display: grid;
+            gap: 12px;
+        }
+
+        button,
+        .signup-button {
+            min-height: 54px;
+            border-radius: 12px;
+            font: inherit;
+            font-weight: 750;
+            cursor: pointer;
+            transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+        }
+
+        button:hover,
+        .signup-button:hover {
+            transform: translateY(-1px);
+        }
+
+        button:focus-visible,
+        .signup-button:focus-visible,
+        .forgot-link:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
+        }
+
+        .login-button {
+            border: 2px solid var(--primary);
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 8px 18px rgba(81, 69, 205, 0.22);
+        }
+
+        .login-button:hover {
+            border-color: var(--primary-hover);
+            background: var(--primary-hover);
+        }
+
+        .signup-button {
+            display: grid;
+            place-items: center;
+            border: 2px solid #c6cbd6;
+            background: var(--white);
+            color: #344054;
+            text-decoration: none;
+        }
+
+        .signup-button:hover {
+            border-color: #667085;
+            background: #f9fafb;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 16px;
+            }
+
+            .login-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                min-height: 248px;
+                padding: 32px;
+            }
+
+            .brand-copy h2 {
+                max-width: 400px;
+                font-size: 36px;
+            }
+
+            .brand-copy p {
+                display: none;
+            }
+
+            .login-panel {
+                padding: 44px 28px 48px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .brand-panel {
+                min-height: 210px;
+                padding: 26px;
+            }
+
+            .brand-copy h2 {
+                font-size: 31px;
+            }
+
+            .form-options {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 2px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before,
+            body::after {
+                animation: none;
+            }
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="login-shell">
+        <section class="brand-panel" aria-labelledby="brand-heading">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">F</span>
+                <span>fabStar-Samrin</span>
+            </div>
+
+            <div class="brand-copy">
+                <h2 id="brand-heading">Build today. Shape tomorrow.</h2>
+                <p>Sign in to continue where you left off and keep your ideas moving forward.</p>
+            </div>
+        </section>
+
+        <section class="login-panel" aria-labelledby="login-heading">
+            <div class="login-card">
+                <h1 id="login-heading">Welcome back</h1>
+                <p class="subtitle">Enter your details to access your account.</p>
+
+                <form action="login.php" method="post">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember" for="remember">
+                            <input type="checkbox" id="remember" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a class="forgot-link" href="#">Forgot password?</a>
+                    </div>
+
+                    <div class="actions">
+                        <button class="login-button" type="submit">Log in</button>
+                        <a class="signup-button" href="#">Create an account</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
