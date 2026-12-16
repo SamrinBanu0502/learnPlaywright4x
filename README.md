@@ -4,7 +4,7 @@ This repository contains Playwright exercises for learning browser automation
 with TypeScript. The lessons progress from basic browser setup to test
 annotations, code generation, browser customization, and page navigation.
 
-The HTML file inside `tests/05_TTC_Locators/` is a visual design sample and is
+The HTML file inside `tests/05_Locators/` is a visual design sample and is
 not part of the Playwright exercise documentation.
 
 ## Setup
@@ -228,7 +228,7 @@ signal provides a separate five-second limit.
 The file comment gives the command for running the exercise:
 
 ```bash
-npx playwright test tests/05_TTC_Locators/10_TTC_Locator.spec.ts
+npx playwright test tests/05_Locators/10_TTC_goto.spec.ts
 ```
 
 The actual filename in this repository is `10_TTC_goto.spec.ts`, so the
@@ -329,18 +329,46 @@ interacts with its login form. It demonstrates:
 - Supplying the email and password through environment variables rather than
   embedding account details in source code.
 
-Set `TTACART_EMAIL` and `TTACART_PASSWORD` in the terminal before running this
-test. In PowerShell, for example:
+#### Study: Store test credentials in a local environment file
 
-```powershell
-$env:TTACART_EMAIL = "your-test-email"
-$env:TTACART_PASSWORD = "your-test-password"
-npx playwright test tests/05_TTC_Locators/12.4_07dectask.spec.ts --headed
-```
+The test reads the `EMAIL` and `PASSWORD` environment variables. The
+Playwright configuration uses `dotenv` to load them from a local file:
 
-These environment-variable assignments apply to that PowerShell session. Keep
-real credentials private and do not commit them to the repository. The test
-throws a clear error if either variable is missing.
+1. Create a file named `12.4.env` in the project root, beside `package.json`.
+2. Add your test account details using these exact variable names:
+
+   ```text
+   EMAIL=your-test-email
+   PASSWORD=your-test-password
+   ```
+
+3. Make sure `dotenv` is installed. If it is not already listed in
+   `package.json`, install it from the VS Code terminal:
+
+   ```powershell
+   npm install --save-dev dotenv
+   ```
+
+4. In `playwright.config.ts`, load the file before defining the Playwright
+   configuration:
+
+   ```ts
+   import dotenv from 'dotenv';
+   import path from 'path';
+
+   dotenv.config({ path: path.resolve(__dirname, '12.4.env') });
+   ```
+
+5. Keep `12.4.env` listed in `.gitignore`. Never commit or share the file,
+   because it contains credentials.
+6. Run the test:
+
+   ```powershell
+   npx playwright test tests/05_Locators/12.4_07dectask.spec.ts --headed
+   ```
+
+The test is skipped when `EMAIL` or `PASSWORD` is not set. Use a dedicated test
+account, and never put real credentials directly in the spec.
 
 The comments also show alternative CSS selectors for locating an email input,
 including a placeholder-prefix selector and an ID attribute selector. Prefer
@@ -367,7 +395,7 @@ Run one test file:
 ```bash
 npx playwright test tests/01_PlaywrightBasic/01_example.spec.ts
 npx playwright test tests/03_playwright_codegen/05_codegen.spec.ts
-npx playwright test tests/05_TTC_Locators/10_TTC_goto.spec.ts
+npx playwright test tests/05_Locators/10_TTC_goto.spec.ts
 ```
 
 Run a test in headed mode:
