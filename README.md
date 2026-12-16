@@ -262,7 +262,7 @@ This exercise validates the Wingify free-trial form:
 
 1. Navigate to `https://wingify.com/free-trial/`.
 2. Locate the email input by its `id`.
-3. Fill it with `samrinbanu0502@gmail.com`.
+3. Fill it with a personal email address.
 4. Click both consent checkboxes by their `id`.
 5. Wait for the form to finish its client-side processing.
 6. Locate the create button with a `data-qa` attribute.
@@ -315,6 +315,41 @@ selector and an assertion such as `toBeVisible()` for the appointment heading.
 **CURA lesson:** an automation flow can navigate and interact with a login
 form, but the test should include an explicit assertion that proves the
 expected page or state was reached.
+
+#### `12.4_07dectask.spec.ts` - CSS Locators and Login Form Interaction
+
+This exercise opens the Testing Academy multiple-element-filter page and
+interacts with its login form. It demonstrates:
+
+- Selecting the email field with the CSS ID selector `#email`.
+- Selecting the password field with `input[id='password']`.
+- Selecting the submit button with a compound selector that combines its
+  `login-btn` class and `data-testid="login-button"` attribute.
+- Filling inputs and clicking the submit button using Playwright locators.
+- Supplying the email and password through environment variables rather than
+  embedding account details in source code.
+
+Set `TTACART_EMAIL` and `TTACART_PASSWORD` in the terminal before running this
+test. In PowerShell, for example:
+
+```powershell
+$env:TTACART_EMAIL = "your-test-email"
+$env:TTACART_PASSWORD = "your-test-password"
+npx playwright test tests/05_TTC_Locators/12.4_07dectask.spec.ts --headed
+```
+
+These environment-variable assignments apply to that PowerShell session. Keep
+real credentials private and do not commit them to the repository. The test
+throws a clear error if either variable is missing.
+
+The comments also show alternative CSS selectors for locating an email input,
+including a placeholder-prefix selector and an ID attribute selector. Prefer
+stable IDs or test-specific attributes when the page provides them.
+
+**CSS locator lesson:** combine element, class, ID, and attribute selectors
+when needed to uniquely identify controls; then fill or click the resulting
+locator. Store credentials outside source code and make missing configuration
+visible instead of silently submitting empty values.
 
 ## Run the Exercises
 
