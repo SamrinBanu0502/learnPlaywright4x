@@ -8,13 +8,12 @@ if (!email || !password) {
     throw new Error('Set TTACART_EMAIL and TTACART_PASSWORD before running this test.');
 }
 
-
 //launch the URL
     await page.goto("https://app.thetestingacademy.com/playwright/multiple_element_filter",{
         referer :"www.google.com",
         waitUntil:'domcontentloaded',
-        timeout :1000,
-        signal: AbortSignal.timeout(1000)
+        timeout :5000,
+        signal: AbortSignal.timeout(5000)
     })
 
 //EMAIL INPUT
