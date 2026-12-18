@@ -370,6 +370,11 @@ Playwright configuration uses `dotenv` to load them from a local file:
 The test is skipped when `EMAIL` or `PASSWORD` is not set. Use a dedicated test
 account, and never put real credentials directly in the spec.
 
+When running a standalone script, load `12.4.env` explicitly with dotenv; the
+default `dotenv.config()` looks for `.env`, not `12.4.env`. If Playwright reports
+that a `page.fill()` value is `undefined`, verify the exact environment-variable
+names and that the file is loaded before reading `process.env`.
+
 The comments also show alternative CSS selectors for locating an email input,
 including a placeholder-prefix selector and an ID attribute selector. Prefer
 stable IDs or test-specific attributes when the page provides them.
@@ -397,6 +402,18 @@ npx playwright test tests/01_PlaywrightBasic/01_example.spec.ts
 npx playwright test tests/03_playwright_codegen/05_codegen.spec.ts
 npx playwright test tests/05_Locators/10_TTC_goto.spec.ts
 ```
+
+Record and open a trace for a single test:
+
+```powershell
+npx playwright test tests\05_Locators\12.4_07dectask.spec.ts --trace on
+npx playwright show-trace "C:\path\to\trace.zip"
+```
+
+`--trace on` records a trace for passing tests too. The default configuration
+uses `trace: 'on-first-retry'`, so a trace is not normally saved on a passing
+first attempt. Find the generated `trace.zip` inside the test's folder under
+`test-results/`, then replace the example path above with its full path.
 
 Run a test in headed mode:
 

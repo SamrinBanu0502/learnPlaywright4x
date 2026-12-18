@@ -32,13 +32,8 @@ test("use the css locator for testing academy login", async ({ page }) => {
     await page.waitForLoadState('domcontentloaded');
 });
 
-// In VS Code, create a file named .env beside package.json.
-// Add these lines, replacing the examples:
-
-// In the VS Code terminal, install the small package that reads .env:
-// npm install --save-dev dotenv
-
-// Credentials are read from EMAIL and PASSWORD in the project-root 12.4.env file.
-// playwright.config.ts loads 12.4.env. Keep this file out of Git.
-// Run this test with:
-// npx playwright test tests\05_Locators\12.4_07dectask.spec.ts
+// playwright.config.ts loads EMAIL and PASSWORD from the project-root 12.4.env.
+// Keep that file out of Git and never put credentials directly in the spec.
+// To save a trace for this run, even if it passes:
+// npx playwright test tests\05_Locators\12.4_07dectask.spec.ts --trace on
+// Open the generated trace with: npx playwright show-trace "C:\path\to\trace.zip"
