@@ -4,6 +4,11 @@ node_modules/
 /test-results/
 /playwright-report/
 /blob-report/
+/allure-results/
+/allure-report/
+/reports/runs/
+/tta-report/
 /playwright/.cache/
 /playwright/.auth/
+/user-session.json
 12.4.env

@@ -384,6 +384,186 @@ when needed to uniquely identify controls; then fill or click the resulting
 locator. Store credentials outside source code and make missing configuration
 visible instead of silently submitting empty values.
 
+### 6. XPath Locators
+
+#### `12_wingify_xpathlocator.spec.ts` - XPath and Data-Attribute Selectors
+
+This exercise opens Wingify's free-trial form, fills the email field with an
+invalid value using an XPath selector, accepts consent using a `data-qa`
+selector, and submits the form. It then reads and asserts the validation
+message.
+
+**Learning point:** XPath can locate elements by attributes or text, while
+test-specific attributes such as `data-qa` provide readable CSS selectors.
+Prefer a stable, direct selector when one is available, and assert the
+validation result rather than only logging it.
+
+### 7. Playwright Built-in Locators
+
+#### `11dectask.spec.ts` - BrowserStack Demo Checkout
+
+The exercise selects username and password options from custom dropdowns,
+adds an item to the cart, and fills the checkout form. It uses CSS/XPath
+locators alongside `getByText()` and `getByRole()` to interact with the page.
+
+**Learning point:** use role and text locators for user-facing controls, and
+scope a locator to a matching product row before clicking its button.
+
+#### `13_PW_Loc_wingefy.spec.ts` - Role and Text Locators
+
+This test fills Wingify's login form with invalid credentials, selects a
+checkbox, submits the form, and reads the error message. It demonstrates
+`getByRole()`, `getByText()`, and a CSS locator.
+
+#### `14_PW_CURA.spec.ts` - Label and Role Locators
+
+This exercise navigates the CURA demo, opens the appointment form, fills
+username and password by label, and submits using a role-based button locator.
+It then asserts that the appointment heading is visible.
+
+#### `15_TTACART.spec.ts` - Locked-User Validation
+
+The test signs in to TTACart with a locked-out account, locates fields and
+button by role, and verifies the alert text.
+
+**Built-in locator lesson:** prefer accessible roles, labels, and visible
+text when they identify the intended control clearly. Use CSS or XPath when
+the page does not expose a useful accessible locator.
+
+### 8. Session Storage State
+
+#### `sessionStorage.ts` and `16_TestWingifyDashboard.spec.ts`
+
+`sessionStorage.ts` signs in to Wingify and saves the browser context state to
+`user-session.json`. The dashboard tests load that file with Playwright's
+`storageState` option, avoiding a repeated login.
+
+**Learning point:** Playwright's saved storage state is for reusing browser
+authentication state. By default it stores cookies and local storage; it does
+not automatically preserve JavaScript `sessionStorage`. Treat the generated
+state file as sensitive and keep it out of Git.
+
+### 9. Filtering Multiple Elements
+
+#### `18_ME.spec.ts` - Read and Iterate Over Links
+
+The test collects link text with `allInnerTexts()`, iterates through the
+resulting strings, and clicks the matching forgotten-password link.
+
+#### `19_Footer.spec.ts` - Collect Footer Links
+
+This exercise collects and logs the visible text of all footer links. It
+demonstrates that `allInnerTexts()` returns an array of strings.
+
+#### `20_filterlocator.spec.ts` - Narrow a Locator by Text
+
+The test filters a group of links with `filter({ hasText })` to find a
+particular link, then chains a locator to interact with page content.
+
+**Filtering lesson:** use `filter()` to narrow a group of similar elements,
+and chain from the matching element to target a related child. Await locator
+actions and asynchronous reads.
+
+### 10. Web Tables and Pagination
+
+#### `14dectask.spec.ts` - Find Table Rows and Paginate
+
+The first test filters a table row by employee name and selects its checkbox.
+The second moves through a paginated employee table to find Luca Greco and
+read a cell from the matching row.
+
+#### `21_WT.spec.ts` - Find a Cell by Iterating Rows and Columns
+
+This exercise builds XPath expressions dynamically, loops over table rows and
+cells, finds Helen Bennett, and reads the adjacent country cell.
+
+#### `22_WT.spec.ts` - Filter a Row and Read a Cell
+
+The test filters the customer table for Helen Bennett and uses a cell index to
+read and verify her country.
+
+#### `23_WT_chainlocator.spec.ts` - Chain Locators Through Rows
+
+This exercise locates all table rows, loops over them with `nth()`, and reads
+each row's cell text with `allInnerTexts()`.
+
+#### `24_css_has_locator.spec.ts` - Locate a Row with CSS `:has()`
+
+The test uses CSS `:has()` to find a table row containing Rohan Mehta, then
+selects the input inside that row.
+
+#### `25_Pagination.spec.ts` - Search Until the Row Is Found
+
+This test repeatedly checks the current page for Luca Greco and clicks the
+Next button until the row is found or there are no more pages.
+
+#### `26_PaginationFixture.spec.ts` - Return a Matching Row from a Helper
+
+`findRowByName()` accepts a page and a name, searches each table page, and
+returns the matching row locator. The tests use that locator to read email and
+country cells.
+
+**Table lesson:** scope cell and checkbox locators to the matching row to
+avoid selecting data from another employee. For pagination, inspect the
+current page before clicking Next, and stop with a clear failure when the
+Next button is disabled.
+
+### 11. Dropdowns
+
+#### `27_Dropdown.spec.ts` - Native HTML Select
+
+The exercise selects `Option 2` from a native `<select>` element with
+`selectOption()`.
+
+#### `28_L1_DropDown.spec.ts` - Custom Dropdown Options
+
+This test opens language and experience dropdowns and chooses options by
+accessible role or visible text.
+
+#### `28_L2_DropDown.spec.ts` - Searchable and Multi-Select Controls
+
+The exercise selects an item from a searchable single-select, adds multiple
+chips, creates/selects tags, and searches an asynchronous city dropdown.
+
+**Dropdown lesson:** use `selectOption()` for native `<select>` controls.
+Custom dropdowns are interactive widgets, so open them first and then select
+their visible options or chips.
+
+### 12. Add and Search for an Employee
+
+#### `16decTask.spec.ts` - Reusable Employee Helpers
+
+`addEmployee()` generates names, fills the OrangeHRM employee form, captures
+the employee ID, and returns all four values as an object. `search()` receives
+that object, checks the Employee List for a row matching the ID and names, and
+uses pagination when the row is not on the current page.
+
+**Learning point:** data returned by one helper can be passed to another
+helper as a typed object. This keeps the generated test data consistent
+between creation and search.
+
+### 13. Custom Test Reporting
+
+#### `17_TTA_CustomReport.spec.ts` - Attach Screenshots to Test Steps
+
+The test wraps browser actions in named `test.step()` calls, captures a
+screenshot after each step, and attaches each image to its corresponding step.
+It then verifies the locked-user error message.
+
+#### `17_TTA_customReport.ts` and `utils/CustomReporter.ts` - Build a Custom HTML Report
+
+The reporter consumes Playwright's test lifecycle events and writes a
+timestamped HTML report under `tta-report/`. It collects test status, steps,
+attachments, screenshots, videos, traces, and logs, and provides a report
+history page. It also compares local test-status snapshots to identify flaky
+results; optional AI analysis is not enabled.
+
+**Reporting lesson:** Playwright's `test.step()` and attachments make it
+possible to connect evidence to the action that produced it. A custom reporter
+can turn test lifecycle events and those attachments into a project-specific
+report. Generated report files and run snapshots should stay out of source
+control.
+
 ## Run the Exercises
 
 The configured test directory is `tests`. Playwright discovers files ending in
@@ -432,3 +612,47 @@ Playwright creates an HTML report after a test run:
 ```bash
 npx playwright show-report
 ```
+
+### Allure report
+
+Make sure [Node.js](https://nodejs.org/) is installed. Download it from
+[nodejs.org/en/download](https://nodejs.org/en/download) if needed.
+
+Install the Allure Playwright reporter and command-line tool once:
+
+```bash
+npm install --save-dev allure-playwright allure-commandline
+```
+
+In `playwright.config.ts`, configure Allure and the custom HTML reporter.
+Set `screenshot` and `video` under `use` to capture them for every test:
+
+```ts
+reporter: [
+  ['html', { open: 'always' }],
+  ['allure-playwright'],
+  ['./utils/CustomReporter.ts'],
+],
+use: {
+  screenshot: 'on',
+  video: 'on',
+  trace: 'on-first-retry',
+},
+```
+
+`screenshot: 'on'` captures screenshots for both passing and failing tests, so
+it can increase the size of the report. `video: 'on'` records every test and
+can also increase the size of the report.
+
+The custom reporter writes its timestamped report and latest-report redirect to
+`tta-report/`. Its flaky comparison uses local test-status snapshots; AI verdict
+analysis is not enabled in this project.
+
+Run the tests to create `allure-results`, then serve the report:
+
+```bash
+npx playwright test
+npx allure serve allure-results
+```
+
+See the [Allure Playwright documentation](https://allurereport.org/docs/playwright/).
