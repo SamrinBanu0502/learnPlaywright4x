@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 660" role="img" aria-labelledby="title desc">
+  <title id="title">Find a row across paginated table pages</title>
+  <desc id="desc">Check the current page, return a matching row, otherwise click enabled Next and wait for rows to update, or fail at the last page.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f5f7ff"/>
+      <stop offset="1" stop-color="#eaf7f5"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#66758c"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="660" rx="32" fill="url(#bg)"/>
+  <text x="72" y="78" fill="#14213d" font-family="Arial,sans-serif" font-size="38" font-weight="700">Search a paginated table safely</text>
+  <text x="74" y="118" fill="#52627a" font-family="Arial,sans-serif" font-size="21">Inspect each page before advancing; wait for new rows after navigation.</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="84" y="200" width="330" height="150" rx="22" fill="#fff" stroke="#9bb3dc" stroke-width="2"/>
+    <text x="249" y="248" text-anchor="middle" fill="#244b9a" font-size="22" font-weight="700">1. Read current rows</text>
+    <text x="249" y="292" text-anchor="middle" fill="#52627a" font-size="18">Match ID / name</text>
+    <text x="249" y="320" text-anchor="middle" fill="#52627a" font-size="18">within the table body</text>
+    <path d="M420 275h110" stroke="#66758c" stroke-width="4" marker-end="url(#arrow)"/>
+    <path d="M660 190 790 275 660 360 530 275Z" fill="#fff" stroke="#9bb3dc" stroke-width="2"/>
+    <text x="660" y="268" text-anchor="middle" fill="#1e3158" font-size="20" font-weight="700">Match</text>
+    <text x="660" y="298" text-anchor="middle" fill="#1e3158" font-size="20" font-weight="700">found?</text>
+    <path d="M790 275h120" stroke="#128477" stroke-width="4" marker-end="url(#arrow)"/>
+    <text x="846" y="256" fill="#128477" font-size="16" font-weight="700">YES</text>
+    <rect x="920" y="214" width="250" height="122" rx="20" fill="#e4f6ed" stroke="#6ab18d" stroke-width="2"/>
+    <text x="1045" y="265" text-anchor="middle" fill="#17633e" font-size="22" font-weight="700">Return row</text>
+    <text x="1045" y="300" text-anchor="middle" fill="#52627a" font-size="17">Assert expected cells</text>
+    <path d="M660 360v82h140" fill="none" stroke="#66758c" stroke-width="4" marker-end="url(#arrow)"/>
+    <text x="682" y="420" fill="#52627a" font-size="16" font-weight="700">NO</text>
+    <path d="M970 442 1080 505 970 568 860 505Z" fill="#fff" stroke="#d4ae73" stroke-width="2"/>
+    <text x="970" y="498" text-anchor="middle" fill="#7c531e" font-size="19" font-weight="700">Next enabled?</text>
+    <path d="M1080 505h110" stroke="#128477" stroke-width="4" marker-end="url(#arrow)"/>
+    <text x="1120" y="484" fill="#128477" font-size="16" font-weight="700">YES</text>
+    <rect x="1200" y="454" width="310" height="102" rx="20" fill="#fff" stroke="#70b6aa" stroke-width="2"/>
+    <text x="1355" y="496" text-anchor="middle" fill="#17685c" font-size="20" font-weight="700">Click Next, wait for</text>
+    <text x="1355" y="526" text-anchor="middle" fill="#17685c" font-size="20" font-weight="700">rows to change, repeat</text>
+    <path d="M1355 452v-88H250v-12" fill="none" stroke="#66758c" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+    <path d="M860 505h-125" stroke="#c44c51" stroke-width="4" marker-end="url(#arrow)"/>
+    <text x="778" y="484" fill="#b13d44" font-size="16" font-weight="700">NO</text>
+    <rect x="500" y="456" width="220" height="98" rx="20" fill="#fff0f0" stroke="#d78282" stroke-width="2"/>
+    <text x="610" y="497" text-anchor="middle" fill="#a33138" font-size="20" font-weight="700">Fail clearly:</text>
+    <text x="610" y="528" text-anchor="middle" fill="#a33138" font-size="18">row not found</text>
+  </g>
+</svg>

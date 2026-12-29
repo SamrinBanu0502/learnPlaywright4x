@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" role="img" aria-labelledby="title desc">
+  <title id="title">Playwright reporting pipeline</title>
+  <desc id="desc">Playwright tests and attachments feed the HTML, Allure, and custom reporters; generated outputs are local artifacts.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f6f7ff"/>
+      <stop offset="1" stop-color="#edf8f5"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#66758c"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="600" rx="32" fill="url(#bg)"/>
+  <text x="72" y="78" fill="#14213d" font-family="Arial,sans-serif" font-size="38" font-weight="700">One test run, multiple report views</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="88" y="206" width="350" height="208" rx="24" fill="#fff" stroke="#8ba9e8" stroke-width="2"/>
+    <text x="263" y="258" text-anchor="middle" fill="#244b9a" font-size="23" font-weight="700">Playwright run</text>
+    <text x="263" y="308" text-anchor="middle" fill="#52627a" font-size="19">tests + test.step()</text>
+    <text x="263" y="342" text-anchor="middle" fill="#52627a" font-size="19">screenshots / video / trace</text>
+    <path d="M448 310h100" stroke="#66758c" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="564" y="150" width="430" height="322" rx="24" fill="#fff" stroke="#9eb1c8" stroke-width="2"/>
+    <text x="779" y="202" text-anchor="middle" fill="#26344d" font-size="23" font-weight="700">Configured reporters</text>
+    <rect x="608" y="230" width="342" height="56" rx="14" fill="#edf3ff"/>
+    <text x="779" y="266" text-anchor="middle" fill="#3158bf" font-size="20" font-weight="700">HTML + List</text>
+    <rect x="608" y="302" width="342" height="56" rx="14" fill="#e7f7f3"/>
+    <text x="779" y="338" text-anchor="middle" fill="#147b70" font-size="20" font-weight="700">Allure</text>
+    <rect x="608" y="374" width="342" height="56" rx="14" fill="#f3edfb"/>
+    <text x="779" y="410" text-anchor="middle" fill="#7651a8" font-size="20" font-weight="700">Custom TTA reporter</text>
+    <path d="M1004 310h100" stroke="#66758c" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="1120" y="206" width="390" height="208" rx="24" fill="#fff" stroke="#70b6aa" stroke-width="2"/>
+    <text x="1315" y="258" text-anchor="middle" fill="#17685c" font-size="23" font-weight="700">Local artifacts</text>
+    <text x="1315" y="308" text-anchor="middle" fill="#52627a" font-size="19">playwright-report/</text>
+    <text x="1315" y="342" text-anchor="middle" fill="#52627a" font-size="19">allure-results/  tta-report/</text>
+    <text x="1315" y="376" text-anchor="middle" fill="#a33b3b" font-size="17">Generated output: ignore in Git</text>
+  </g>
+</svg>

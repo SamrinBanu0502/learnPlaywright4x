@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Codegen generated test review checklist</title>
+  <desc id="desc">Review a recorded test for stable locators, meaningful assertions, explicit waits, and unnecessary actions.</desc>
+  <rect width="1200" height="420" rx="24" fill="#0f172a"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f8fafc">
+    <text x="600" y="54" text-anchor="middle" font-size="30" font-weight="700">REVIEW THE GENERATED TEST</text>
+    <text x="600" y="88" text-anchor="middle" font-size="17" fill="#94a3b8">Turn a recording into maintainable test code</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g>
+      <rect x="55" y="135" width="265" height="205" rx="18" fill="#172554" stroke="#60a5fa" stroke-width="3"/>
+      <text x="187" y="190" text-anchor="middle" font-size="24" font-weight="700" fill="#f8fafc">LOCATORS</text>
+      <text x="187" y="232" text-anchor="middle" font-size="17" fill="#bfdbfe">Prefer roles, labels,</text>
+      <text x="187" y="260" text-anchor="middle" font-size="17" fill="#bfdbfe">text, or stable attributes</text>
+      <text x="187" y="300" text-anchor="middle" font-size="16" fill="#93c5fd">Avoid brittle generated chains</text>
+    </g>
+    <g>
+      <rect x="365" y="135" width="265" height="205" rx="18" fill="#3b0764" stroke="#c084fc" stroke-width="3"/>
+      <text x="497" y="190" text-anchor="middle" font-size="24" font-weight="700" fill="#f8fafc">ASSERTIONS</text>
+      <text x="497" y="232" text-anchor="middle" font-size="17" fill="#e9d5ff">Verify business behavior</text>
+      <text x="497" y="260" text-anchor="middle" font-size="17" fill="#e9d5ff">and visible outcomes</text>
+      <text x="497" y="300" text-anchor="middle" font-size="16" fill="#d8b4fe">Do not rely on navigation alone</text>
+    </g>
+    <g>
+      <rect x="675" y="135" width="265" height="205" rx="18" fill="#422006" stroke="#fbbf24" stroke-width="3"/>
+      <text x="807" y="190" text-anchor="middle" font-size="24" font-weight="700" fill="#f8fafc">WAITS</text>
+      <text x="807" y="232" text-anchor="middle" font-size="17" fill="#fde68a">Use Playwright's locator</text>
+      <text x="807" y="260" text-anchor="middle" font-size="17" fill="#fde68a">and assertion auto-waits</text>
+      <text x="807" y="300" text-anchor="middle" font-size="16" fill="#fcd34d">Remove unnecessary fixed waits</text>
+    </g>
+    <g>
+      <rect x="985" y="135" width="160" height="205" rx="18" fill="#052e16" stroke="#4ade80" stroke-width="3"/>
+      <text x="1065" y="190" text-anchor="middle" font-size="24" font-weight="700" fill="#f8fafc">CLEANUP</text>
+      <text x="1065" y="232" text-anchor="middle" font-size="17" fill="#bbf7d0">Keep only</text>
+      <text x="1065" y="260" text-anchor="middle" font-size="17" fill="#bbf7d0">required steps</text>
+      <text x="1065" y="300" text-anchor="middle" font-size="16" fill="#86efac">and remove pauses</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
+  <title id="title">Choosing a Playwright locator</title>
+  <desc id="desc">Prefer accessible role, label, and text locators; use test IDs or CSS and XPath when appropriate; scope repeated elements.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f6f7ff"/>
+      <stop offset="1" stop-color="#edf8f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="640" rx="32" fill="url(#bg)"/>
+  <text x="72" y="78" fill="#14213d" font-family="Arial,sans-serif" font-size="38" font-weight="700">Choose a locator that describes the user-facing target</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="72" y="132" width="456" height="360" rx="24" fill="#fff" stroke="#7ea6e8" stroke-width="2"/>
+    <rect x="72" y="132" width="456" height="68" rx="24" fill="#3158bf"/>
+    <text x="106" y="176" fill="#fff" font-size="23" font-weight="700">1. Accessible locator first</text>
+    <text x="108" y="250" fill="#1e3158" font-size="20">getByRole('button', { name: 'Save' })</text>
+    <text x="108" y="294" fill="#1e3158" font-size="20">getByLabel('Email address')</text>
+    <text x="108" y="338" fill="#1e3158" font-size="20">getByText('Continue')</text>
+    <text x="108" y="414" fill="#52627a" font-size="17">Readable and aligned with how</text>
+    <text x="108" y="442" fill="#52627a" font-size="17">people identify the control.</text>
+
+    <rect x="572" y="132" width="456" height="360" rx="24" fill="#fff" stroke="#70b6aa" stroke-width="2"/>
+    <rect x="572" y="132" width="456" height="68" rx="24" fill="#147b70"/>
+    <text x="606" y="176" fill="#fff" font-size="23" font-weight="700">2. Stable test attributes</text>
+    <text x="608" y="250" fill="#1e3158" font-size="20">getByTestId('submit-order')</text>
+    <text x="608" y="294" fill="#1e3158" font-size="20">locator('[data-qa="email"]')</text>
+    <text x="608" y="414" fill="#52627a" font-size="17">Use when accessible names are</text>
+    <text x="608" y="442" fill="#52627a" font-size="17">missing or intentionally unclear.</text>
+
+    <rect x="1072" y="132" width="456" height="360" rx="24" fill="#fff" stroke="#d7ad73" stroke-width="2"/>
+    <rect x="1072" y="132" width="456" height="68" rx="24" fill="#a96c20"/>
+    <text x="1106" y="176" fill="#fff" font-size="23" font-weight="700">3. Scope when repeated</text>
+    <text x="1108" y="250" fill="#1e3158" font-size="20">getByRole('row')</text>
+    <text x="1108" y="286" fill="#1e3158" font-size="20">.filter({ hasText: 'Luca Greco' })</text>
+    <text x="1108" y="330" fill="#1e3158" font-size="20">.getByRole('checkbox')</text>
+    <text x="1108" y="414" fill="#52627a" font-size="17">Use CSS/XPath for a stable</text>
+    <text x="1108" y="442" fill="#52627a" font-size="17">structure when needed.</text>
+  </g>
+  <text x="800" y="558" text-anchor="middle" fill="#52627a" font-family="Arial,sans-serif" font-size="18">Avoid brittle positional selectors unless the position itself is what you are testing.</text>
+</svg>

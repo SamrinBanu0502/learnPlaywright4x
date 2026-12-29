@@ -1,20 +1,86 @@
 # Learn Playwright 4x
 
-This repository contains Playwright exercises for learning browser automation
-with TypeScript. The lessons progress from basic browser setup to test
-annotations, code generation, browser customization, and page navigation.
+Hands-on Playwright Test exercises in TypeScript, progressing from the first
+browser test to locators, tables, dropdowns, saved authentication state, and
+custom reports. The examples use public demo applications and are intended for
+learning; several include pauses or incomplete assertions that are called out
+in the lesson notes.
 
-The HTML file inside `tests/05_Locators/` is a visual design sample and is
-not part of the Playwright exercise documentation.
+## Contents
+
+- [Setup](#setup)
+- [Project structure](#project-structure)
+- [How Playwright fits together](#how-playwright-fits-together)
+- [Learning path](#learning-path)
+- [Run the exercises](#run-the-exercises)
+- [Reports and generated files](#reports-and-generated-files)
 
 ## Setup
+
+Prerequisites: Node.js 18 or newer and npm.
 
 ```bash
 npm install
 npx playwright install chromium
 ```
 
-## Exercise Lessons Learned
+Run the browser examples with an internet connection. The project has no
+custom npm scripts; use the `npx playwright` commands below.
+
+## Project structure
+
+```text
+tests/
+  01_PlaywrightBasic/                 # fixtures and browser lifecycle
+  02_TestAnnotation/                  # skip, only, fail, fixme, slow
+  03_playwright_codegen/               # Codegen examples
+  04_BCP_Browsercustomise/             # browser and context options
+  05_Locators/                         # selectors and locator exercises
+  06_Playwright_Builtinlocator/        # role, label, and text locators
+  07_Session_Storage/                  # saved authentication state
+  08_customReporter--copyfrompramodgit/ # test steps and reporter example
+  09_MultipleElement_filter/           # collections and locator filters
+  10_Webtable/                         # row lookup and pagination
+  11_Web_Selectc_dropdown/             # native and custom dropdowns
+  12_Iframe/                           # frame locators
+  13_Alerts/                           # JavaScript alert, confirm, and prompt
+StudyMaterial/                         # supplementary notes and reports
+docs/images/                           # original quick-note diagrams
+utils/CustomReporter.ts                # project HTML reporter
+playwright.config.ts                   # test, browser, and reporter settings
+package.json
+package-lock.json
+```
+
+The PNG locator sheets and `createLogin.html` under `tests/05_Locators/` are
+learning assets, not Playwright test files. `12.4.env` and
+`user-session.json` are local-only inputs; never commit credentials or
+authentication state.
+
+## How Playwright fits together
+
+![Diagram showing the Browser, isolated BrowserContexts, Pages, and locators](docs/images/browser-contexts.svg)
+
+*One browser can host multiple isolated contexts; each context can contain multiple pages.*
+
+- **Browser**: the browser process, such as Chromium.
+- **BrowserContext**: an isolated browser profile with its own cookies and
+  storage. Separate contexts can represent separate users.
+- **Page**: one tab inside a context.
+- **Locator**: a query for elements on a page or frame; use it to perform
+  actions and make assertions.
+- **Playwright Test fixtures**: the `page` fixture gives a test a ready-to-use
+  page and its context. Prefer the fixture for ordinary tests; create a
+  browser/context manually when an exercise is teaching that lifecycle.
+
+![A Playwright test flow from fixture through actions to assertion](docs/images/test-flow.svg)
+
+*Arrange the page, act through locators, and assert the behavior that matters.*
+
+A useful test shape is **arrange, act, assert**: open the page, interact using
+locators, then verify the visible result with `expect`.
+
+## Learning path
 
 ### 1. Playwright Basic
 
@@ -42,8 +108,8 @@ viewer browser contexts:
 The code comment explains the main idea: **one browser and multiple contexts**.
 Each context is isolated, so cookies, local storage, and other session state
 do not automatically transfer between the admin and viewer users. The exercise
-does not navigate or assert yet; its purpose is to understand the browser,
-context, and page hierarchy.
+does not navigate or assert yet, and it does not close the browser; its purpose
+is to understand the browser, context, and page hierarchy.
 
 The comment also notes that browser context and page fixtures are used in
 Playwright Test. In this standalone example, the lower-level API is used
@@ -100,14 +166,17 @@ This file demonstrates the main test annotations:
 
 The comment `//default-90%` notes that normal tests are the default expected
 behavior. Annotation methods should be used intentionally: `test.only()` is
-especially dangerous in committed suites because it hides other tests.
+especially dangerous in committed suites because it hides other tests. This
+exercise currently has `test.only()` active, so a normal local run selects only
+that test. The configuration rejects focused tests when `CI` is set.
 
 #### `07_DescribeAnnot.spec.ts` - Grouping and Test Status
 
 `test.describe('LOGIN TESTCASES', ...)` wraps related login tests under a
-group name. The comment explains that tests in a describe block are
-**serial by default** and that the block can also be configured for parallel
-execution.
+group name. Playwright runs tests in parallel by default when configured to do
+so; serial execution must be requested explicitly with
+`test.describe.configure({ mode: 'serial' })`. This file does not configure
+serial mode.
 
 The file also demonstrates:
 
@@ -123,6 +192,10 @@ execution. They are useful for known bugs, pending work, browser-specific
 limitations, and tests that must remain excluded.
 
 ### 3. Playwright Codegen
+
+![Codegen workflow from recording interactions to running a reviewed test](docs/images/codegen-workflow.svg)
+
+*Codegen records interactions and locators; review and refine the generated test before committing it.*
 
 #### `05_codegen.spec.ts` - Recording and Replaying an Invalid Login
 
@@ -146,11 +219,10 @@ the `toContainText()` assertion to verify only the required error text.
 This exercise records a valid login flow:
 
 1. Open the TTACart application.
-2. Fill the username with `standard_user`.
-3. Fill the password with `tta_secret`.
-4. Click the login button.
-5. Click the `TTACart` header.
-6. Assert that the header contains `TTACart`.
+2. Fill the demo login fields with the account configured for the exercise.
+3. Click the login button.
+4. Click the `TTACart` header.
+5. Assert that the header contains `TTACart`.
 
 The test demonstrates how Codegen can record interactions, but the generated
 code should still be reviewed for clear locators, meaningful assertions, and
@@ -159,6 +231,10 @@ unnecessary repeated actions.
 **Codegen lesson:** Codegen accelerates test creation, but the recorded result
 is a starting point. A maintainable test should use stable locators and verify
 business behavior rather than simply replaying every recorded click.
+
+![Codegen test review checklist for locators, assertions, waits, and cleanup](docs/images/codegen-review.svg)
+
+*A recorded script is a draft: keep stable locators, explicit assertions, and only the actions required by the scenario.*
 
 ### 4. Browser Customization
 
@@ -171,10 +247,10 @@ The comments label each stage:
 - `//page`
 - `//navigate to url`
 
-The exercise launches Chromium in headed mode, creates a browser context,
-creates a page, navigates to TTACart, and then closes the page, context, and
-browser. This is a lower-level lifecycle example similar to the normal
-Playwright API exercise, but it is stored as a `.spec.ts` file.
+The exercise defines a `run()` function that launches Chromium in headed mode,
+creates a context and page, and navigates to TTACart. The function is not
+called, and the close calls are not awaited, so this is an incomplete lifecycle
+snippet rather than a runnable test.
 
 #### `09_TTACART_DESKTOP_MOBILE.spec.ts` - Context Configuration
 
@@ -196,11 +272,16 @@ The mobile test creates another context with:
 The comments identify the desktop and mobile sections. `test.slow()` gives
 both scenarios additional execution time. The exercise shows that context
 options can simulate different devices, regions, and browser permissions
-without changing the application code.
+without changing the application code. It currently navigates without
+assertions and does not explicitly close the manually created contexts.
 
 **Customization lesson:** browser contexts are the correct place to configure
 locale, timezone, geolocation, permissions, and viewport. These settings
 should be isolated per context so one scenario does not affect another.
+
+![Desktop and mobile test contexts can use different viewport and locale settings](docs/images/browser-contexts.svg)
+
+*Configure each context before creating its page; settings belong to that context.*
 
 ### 5. Locators and Navigation
 
@@ -250,6 +331,8 @@ The comment lists the `locator()` API options:
 These options can narrow a locator by requiring or excluding a child locator
 or text. The exercise provides the locator API shape as a learning note, but
 the `#id` locator is not yet used to perform an action or assertion.
+The login flow also contains `page.pause()` calls and a fixed delay for
+debugging; resume the Inspector to continue when running it headed.
 
 **Navigation and locator lesson:** navigation options control when and how a
 page load completes, while locators identify elements for later actions and
@@ -308,9 +391,11 @@ The exercise demonstrates:
 - Clicking a login button.
 - Logging the page's `h2` locator for inspection.
 
-The current test does not yet assert that login succeeded or that the
-appointment page is visible. A maintainable next step would use a stable
-selector and an assertion such as `toBeVisible()` for the appointment heading.
+The test reads the appointment heading and asserts that its text contains
+`Make Appointment`. It first waits a fixed two seconds; prefer a web-first
+assertion such as
+`await expect(page.getByRole('heading', { name: 'Make Appointment' })).toBeVisible()`
+instead of the delay and manual text read.
 
 **CURA lesson:** an automation flow can navigate and interact with a login
 form, but the test should include an explicit assertion that proves the
@@ -384,6 +469,10 @@ when needed to uniquely identify controls; then fill or click the resulting
 locator. Store credentials outside source code and make missing configuration
 visible instead of silently submitting empty values.
 
+![Quick guide for choosing accessible locators before CSS or XPath](docs/images/locator-choice.svg)
+
+*Choose semantic locators first, then narrow repeated elements to the row or control you need.*
+
 ### 6. XPath Locators
 
 #### `12_wingify_xpathlocator.spec.ts` - XPath and Data-Attribute Selectors
@@ -407,13 +496,15 @@ adds an item to the cart, and fills the checkout form. It uses CSS/XPath
 locators alongside `getByText()` and `getByRole()` to interact with the page.
 
 **Learning point:** use role and text locators for user-facing controls, and
-scope a locator to a matching product row before clicking its button.
+scope a locator to a matching product row before clicking its button. The
+test currently uses a fixed delay before checking the checkout message.
 
 #### `13_PW_Loc_wingefy.spec.ts` - Role and Text Locators
 
 This test fills Wingify's login form with invalid credentials, selects a
 checkbox, submits the form, and reads the error message. It demonstrates
-`getByRole()`, `getByText()`, and a CSS locator.
+`getByRole()`, `getByText()`, and a CSS locator. It includes `page.pause()` for
+debugging and needs the Inspector resumed to continue.
 
 #### `14_PW_CURA.spec.ts` - Label and Role Locators
 
@@ -430,119 +521,28 @@ button by role, and verifies the alert text.
 text when they identify the intended control clearly. Use CSS or XPath when
 the page does not expose a useful accessible locator.
 
-### 8. Session Storage State
+### 8. Authentication State with `storageState`
 
 #### `sessionStorage.ts` and `16_TestWingifyDashboard.spec.ts`
 
 `sessionStorage.ts` signs in to Wingify and saves the browser context state to
 `user-session.json`. The dashboard tests load that file with Playwright's
-`storageState` option, avoiding a repeated login.
+`storageState` option, avoiding a repeated login. Generate the file locally
+using the environment variables expected by `sessionStorage.ts`; the
+dashboard tests will not run until the file exists. Those tests also contain
+`page.pause()` calls for interactive debugging, and their `page.goto()` calls
+are not awaited.
 
 **Learning point:** Playwright's saved storage state is for reusing browser
 authentication state. By default it stores cookies and local storage; it does
 not automatically preserve JavaScript `sessionStorage`. Treat the generated
 state file as sensitive and keep it out of Git.
 
-### 9. Filtering Multiple Elements
+![Quick flow for saving and reusing Playwright authentication state](docs/images/session-state.svg)
 
-#### `18_ME.spec.ts` - Read and Iterate Over Links
+*Generate the state locally, reuse it for tests, and never check the state file into source control.*
 
-The test collects link text with `allInnerTexts()`, iterates through the
-resulting strings, and clicks the matching forgotten-password link.
-
-#### `19_Footer.spec.ts` - Collect Footer Links
-
-This exercise collects and logs the visible text of all footer links. It
-demonstrates that `allInnerTexts()` returns an array of strings.
-
-#### `20_filterlocator.spec.ts` - Narrow a Locator by Text
-
-The test filters a group of links with `filter({ hasText })` to find a
-particular link, then chains a locator to interact with page content.
-
-**Filtering lesson:** use `filter()` to narrow a group of similar elements,
-and chain from the matching element to target a related child. Await locator
-actions and asynchronous reads.
-
-### 10. Web Tables and Pagination
-
-#### `14dectask.spec.ts` - Find Table Rows and Paginate
-
-The first test filters a table row by employee name and selects its checkbox.
-The second moves through a paginated employee table to find Luca Greco and
-read a cell from the matching row.
-
-#### `21_WT.spec.ts` - Find a Cell by Iterating Rows and Columns
-
-This exercise builds XPath expressions dynamically, loops over table rows and
-cells, finds Helen Bennett, and reads the adjacent country cell.
-
-#### `22_WT.spec.ts` - Filter a Row and Read a Cell
-
-The test filters the customer table for Helen Bennett and uses a cell index to
-read and verify her country.
-
-#### `23_WT_chainlocator.spec.ts` - Chain Locators Through Rows
-
-This exercise locates all table rows, loops over them with `nth()`, and reads
-each row's cell text with `allInnerTexts()`.
-
-#### `24_css_has_locator.spec.ts` - Locate a Row with CSS `:has()`
-
-The test uses CSS `:has()` to find a table row containing Rohan Mehta, then
-selects the input inside that row.
-
-#### `25_Pagination.spec.ts` - Search Until the Row Is Found
-
-This test repeatedly checks the current page for Luca Greco and clicks the
-Next button until the row is found or there are no more pages.
-
-#### `26_PaginationFixture.spec.ts` - Return a Matching Row from a Helper
-
-`findRowByName()` accepts a page and a name, searches each table page, and
-returns the matching row locator. The tests use that locator to read email and
-country cells.
-
-**Table lesson:** scope cell and checkbox locators to the matching row to
-avoid selecting data from another employee. For pagination, inspect the
-current page before clicking Next, and stop with a clear failure when the
-Next button is disabled.
-
-### 11. Dropdowns
-
-#### `27_Dropdown.spec.ts` - Native HTML Select
-
-The exercise selects `Option 2` from a native `<select>` element with
-`selectOption()`.
-
-#### `28_L1_DropDown.spec.ts` - Custom Dropdown Options
-
-This test opens language and experience dropdowns and chooses options by
-accessible role or visible text.
-
-#### `28_L2_DropDown.spec.ts` - Searchable and Multi-Select Controls
-
-The exercise selects an item from a searchable single-select, adds multiple
-chips, creates/selects tags, and searches an asynchronous city dropdown.
-
-**Dropdown lesson:** use `selectOption()` for native `<select>` controls.
-Custom dropdowns are interactive widgets, so open them first and then select
-their visible options or chips.
-
-### 12. Add and Search for an Employee
-
-#### `16decTask.spec.ts` - Reusable Employee Helpers
-
-`addEmployee()` generates names, fills the OrangeHRM employee form, captures
-the employee ID, and returns all four values as an object. `search()` receives
-that object, checks the Employee List for a row matching the ID and names, and
-uses pagination when the row is not on the current page.
-
-**Learning point:** data returned by one helper can be passed to another
-helper as a typed object. This keeps the generated test data consistent
-between creation and search.
-
-### 13. Custom Test Reporting
+### 9. Custom Test Reporting
 
 #### `17_TTA_CustomReport.spec.ts` - Attach Screenshots to Test Steps
 
@@ -564,7 +564,173 @@ can turn test lifecycle events and those attachments into a project-specific
 report. Generated report files and run snapshots should stay out of source
 control.
 
-## Run the Exercises
+![Flow from a Playwright run into its configured report outputs](docs/images/reporting-pipeline.svg)
+
+*Use the HTML report for a quick run summary, Allure for its report view, and the custom report for project-specific details.*
+
+### 10. Filtering Multiple Elements
+
+#### `18_ME.spec.ts` - Read and Iterate Over Links
+
+The test collects link text with `allInnerTexts()`, iterates through the
+resulting strings, and clicks the matching forgotten-password link. This
+shows the difference between an array of text values and an array of locators.
+
+#### `19_Footer.spec.ts` - Collect Footer Links
+
+This exercise collects and logs the visible text of all footer links. It
+demonstrates that `allInnerTexts()` returns an array of strings.
+
+#### `20_filterlocator.spec.ts` - Narrow a Locator by Text
+
+The test filters a group of links with `filter({ hasText })` to find a
+particular link, then chains a locator to interact with page content. The
+current example does not await its click or `getAttribute()` calls; add those
+`await`s when turning it into a reliable assertion.
+
+**Filtering lesson:** use `filter()` to narrow a group of similar elements,
+and chain from the matching element to target a related child. Await locator
+actions and asynchronous reads.
+
+### 11. Web Tables and Pagination
+
+#### `14dectask.spec.ts` - Find Table Rows and Paginate
+
+The first test filters a table row by employee name and selects its checkbox.
+The second moves through a paginated employee table to find Luca Greco and
+read a cell from the matching row.
+
+#### `21_WT.spec.ts` - Find a Cell by Iterating Rows and Columns
+
+This exercise builds XPath expressions dynamically, loops over table rows and
+cells, finds Helen Bennett, and reads the adjacent country cell.
+
+#### `22_WT.spec.ts` - Filter a Row and Read a Cell
+
+The test filters the customer table for Helen Bennett and uses a cell index to
+verify that her country cell contains `UK`. The separate `innerText()` call is
+not awaited, so its console output is not the resolved cell text.
+
+#### `23_WT_chainlocator.spec.ts` - Chain Locators Through Rows
+
+This exercise locates all table rows, loops over them with `nth()`, and reads
+each row's cell text with `allInnerTexts()`.
+
+#### `24_css_has_locator.spec.ts` - Locate a Row with CSS `:has()`
+
+The test uses CSS `:has()` to find a table row containing Rohan Mehta, then
+selects the input inside that row. It currently uses a fixed five-second wait
+and does not assert the selected state.
+
+#### `25_Pagination.spec.ts` - Search Until the Row Is Found
+
+This test repeatedly checks the current page for Luca Greco and clicks the
+Next button until the row is found or there are no more pages. It pauses for
+Inspector debugging when the row is found; the page-change step would be more
+reliable if it waited for the table rows to update after clicking Next.
+
+#### `26_PaginationFixture.spec.ts` - Return a Matching Row from a Helper
+
+`findRowByName()` accepts a page and a name, searches each table page, and
+returns the matching row locator. The tests use that locator to read email and
+country cells. In the second test, the helper is currently called with
+`Luca Greco` even though the test declares `Pramod Dutta`; correct the argument
+before using that test to verify Pramod's row.
+
+**Table lesson:** scope cell and checkbox locators to the matching row to
+avoid selecting data from another employee. For pagination, inspect the
+current page before clicking Next, and stop with a clear failure when the
+Next button is disabled.
+
+![Quick flow for finding a matching row across table pages](docs/images/pagination-search.svg)
+
+*Check the current page first; advance only when Next is enabled, and wait for the rows to update.*
+
+### 12. Dropdowns
+
+#### `27_Dropdown.spec.ts` - Native HTML Select
+
+The exercise selects `Option 2` from a native `<select>` element with
+`selectOption()`.
+
+#### `28_L1_DropDown.spec.ts` - Custom Dropdown Options
+
+This test opens language and experience dropdowns and chooses options by
+accessible role or visible text.
+
+#### `28_L2_DropDown.spec.ts` - Searchable and Multi-Select Controls
+
+The exercise selects an item from a searchable single-select, adds multiple
+chips, creates/selects tags, and searches an asynchronous city dropdown.
+It ends with `page.pause()` for inspection; resume the Inspector to let the
+test finish.
+
+**Dropdown lesson:** use `selectOption()` for native `<select>` controls.
+Custom dropdowns are interactive widgets, so open them first and then select
+their visible options or chips.
+
+![Quick comparison of native select and custom dropdown interactions](docs/images/dropdown-types.svg)
+
+*Native controls use `selectOption()`; custom widgets require opening and selecting their visible options.*
+
+### 13. Add and Search for an Employee
+
+#### `16decTask.spec.ts` - Reusable Employee Helpers
+
+`addEmployee()` generates names, fills the OrangeHRM employee form, captures
+the employee ID, and returns all four values as an object. `search()` receives
+that object, checks the Employee List for a row matching the ID and names, and
+uses pagination when the row is not on the current page.
+
+**Learning point:** data returned by one helper can be passed to another
+helper as a typed object. This keeps the generated test data consistent
+between creation and search. The search intentionally throws if it reaches
+the last page without finding a match; the live demo flow should be verified
+before treating the exercise as a passing end-to-end test.
+
+### 14. Frames
+
+#### `29_iframe.spec.ts` - Locate and Interact Inside an Iframe
+
+The test uses `frameLocator('#frame-one')` to target the vehicle form inside
+an iframe, fills fields, selects an option, and submits the form. It then
+pauses for interactive inspection and reads the output from inside the frame.
+
+**Learning point:** page-level locators do not cross into an iframe. Start
+with a `FrameLocator`, then chain the same kinds of locators and actions within
+that frame. Replace the debugging pause and console output with an explicit
+assertion for unattended test runs.
+
+![Quick path from the main page into an iframe and its controls](docs/images/iframe-locator.svg)
+
+*Select the frame first, then locate and assert elements inside that frame.*
+
+### 15. JavaScript Alerts
+
+#### `combineallert.spec.ts` - Alert, Confirmation, and Prompt Dialogs
+
+The exercise uses `page.once('dialog', ...)` to register a one-time dialog
+listener before clicking the control that opens a JavaScript dialog:
+
+- The simple alert uses `dialog.accept()` and verifies
+  `You successfully clicked an alert`.
+- The confirmation dialog is accepted and verifies `You clicked: Ok`.
+- The prompt dialog is accepted with `hello samrin` and verifies
+  `You entered: hello samrin`.
+
+The exercise prints the dialog type and message with `console.log()`, then
+asserts the visible result in `#result`.
+
+**Learning point:** dialog listeners must be registered before the action that
+opens the dialog. For the alert, confirmation, and prompt, use
+`dialog.accept()`; a prompt can receive a response string. Use
+`dialog.dismiss()` when the scenario requires cancellation.
+
+**Current note:** this is a learning example that should be made
+production-ready by awaiting `page.goto()`, the click actions, and the dialog
+acceptance callback. The file also imports `Locator` without using it.
+
+## Run the exercises
 
 The configured test directory is `tests`. Playwright discovers files ending in
 `.spec.ts`.
@@ -575,12 +741,17 @@ Run all discovered tests:
 npx playwright test
 ```
 
+The annotation lesson currently contains `test.only()`, so a local run can
+focus on just that test. Remove it when you want the complete suite; CI rejects
+focused tests when `CI` is set.
+
 Run one test file:
 
 ```bash
 npx playwright test tests/01_PlaywrightBasic/01_example.spec.ts
 npx playwright test tests/03_playwright_codegen/05_codegen.spec.ts
 npx playwright test tests/05_Locators/10_TTC_goto.spec.ts
+npx playwright test tests/13_Alerts/combineallert.spec.ts
 ```
 
 Record and open a trace for a single test:
@@ -601,58 +772,37 @@ Run a test in headed mode:
 npx playwright test tests/03_playwright_codegen/05_codegen.spec.ts --headed
 ```
 
-The standalone TypeScript files `02_multi_context.ts`, `03_normal_pw.ts`, and
-`08_bcp.spec.ts` demonstrate lower-level Playwright APIs. They are not all
-discovered as normal test specs unless they are executed as test files.
+`02_multi_context.ts` and `03_normal_pw.ts` are standalone library examples,
+not test specs. `08_bcp.spec.ts` currently defines a `run()` function but does
+not register or invoke a test, so Playwright does not list it as a test.
 
-## Reports
+## Reports and generated files
 
-Playwright creates an HTML report after a test run:
+The configuration enables the HTML and list reporters, Allure, and the custom
+TTA reporter. It also records screenshots and videos for every test and
+captures traces on the first retry. These options can make test runs and
+generated output larger. The Chromium project uses the `Desktop Chrome`
+device preset, which sets a 1280-by-720 viewport and a 1920-by-1080 screen.
+The browser is configured to run headed; the global `use.viewport` value is
+overridden by the project preset.
+
+After a test run, open the Playwright HTML report with:
 
 ```bash
 npx playwright show-report
 ```
 
-### Allure report
-
-Make sure [Node.js](https://nodejs.org/) is installed. Download it from
-[nodejs.org/en/download](https://nodejs.org/en/download) if needed.
-
-Install the Allure Playwright reporter and command-line tool once:
+The installed Allure reporter can serve its results with:
 
 ```bash
-npm install --save-dev allure-playwright allure-commandline
-```
-
-In `playwright.config.ts`, configure Allure and the custom HTML reporter.
-Set `screenshot` and `video` under `use` to capture them for every test:
-
-```ts
-reporter: [
-  ['html', { open: 'always' }],
-  ['allure-playwright'],
-  ['./utils/CustomReporter.ts'],
-],
-use: {
-  screenshot: 'on',
-  video: 'on',
-  trace: 'on-first-retry',
-},
-```
-
-`screenshot: 'on'` captures screenshots for both passing and failing tests, so
-it can increase the size of the report. `video: 'on'` records every test and
-can also increase the size of the report.
-
-The custom reporter writes its timestamped report and latest-report redirect to
-`tta-report/`. Its flaky comparison uses local test-status snapshots; AI verdict
-analysis is not enabled in this project.
-
-Run the tests to create `allure-results`, then serve the report:
-
-```bash
-npx playwright test
 npx allure serve allure-results
 ```
+
+The custom reporter writes timestamped HTML, history, screenshots, videos, and
+traces under `tta-report/`; its flaky comparison snapshots are under
+`reports/runs/`. Playwright also creates `test-results/`, `playwright-report/`,
+and `allure-results/`. These are generated outputs and are ignored by Git.
+`user-session.json` and `12.4.env` are also ignored because they may contain
+authentication state or credentials.
 
 See the [Allure Playwright documentation](https://allurereport.org/docs/playwright/).

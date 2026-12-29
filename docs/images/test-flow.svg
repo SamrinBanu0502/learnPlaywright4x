@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+  <title id="title">Playwright test flow</title>
+  <desc id="desc">A test uses a page fixture, performs locator actions, checks an assertion, and records a result.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7f8ff"/>
+      <stop offset="1" stop-color="#eaf7f4"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#74819a"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="560" rx="32" fill="url(#bg)"/>
+  <text x="72" y="82" fill="#14213d" font-family="Arial,sans-serif" font-size="38" font-weight="700">A test in four steps</text>
+  <text x="74" y="122" fill="#52627a" font-family="Arial,sans-serif" font-size="21">Keep each test focused: prepare, interact, verify, review.</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="72" y="196" width="310" height="238" rx="24" fill="#fff" stroke="#b9c9e6" stroke-width="2"/>
+    <circle cx="112" cy="238" r="23" fill="#3559c7"/><text x="112" y="246" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">1</text>
+    <text x="150" y="246" fill="#1e3158" font-size="23" font-weight="700">Test fixture</text>
+    <text x="102" y="300" fill="#52627a" font-size="19">test('title', async</text>
+    <text x="102" y="332" fill="#52627a" font-size="19">({ page }) =&gt; ...)</text>
+    <text x="102" y="390" fill="#3559c7" font-size="17">Start with a ready Page.</text>
+
+    <path d="M392 315h58" stroke="#74819a" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="464" y="196" width="310" height="238" rx="24" fill="#fff" stroke="#a9d8d2" stroke-width="2"/>
+    <circle cx="504" cy="238" r="23" fill="#128477"/><text x="504" y="246" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">2</text>
+    <text x="542" y="246" fill="#1e3158" font-size="23" font-weight="700">Act with locators</text>
+    <text x="494" y="300" fill="#52627a" font-size="19">goto()  getByRole()</text>
+    <text x="494" y="332" fill="#52627a" font-size="19">fill()  click()</text>
+    <text x="494" y="390" fill="#128477" font-size="17">Interact with the UI.</text>
+
+    <path d="M784 315h58" stroke="#74819a" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="856" y="196" width="310" height="238" rx="24" fill="#fff" stroke="#e9c98b" stroke-width="2"/>
+    <circle cx="896" cy="238" r="23" fill="#b7791f"/><text x="896" y="246" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">3</text>
+    <text x="934" y="246" fill="#1e3158" font-size="23" font-weight="700">Assert</text>
+    <text x="886" y="300" fill="#52627a" font-size="19">await expect(locator)</text>
+    <text x="886" y="332" fill="#52627a" font-size="19">.toBeVisible()</text>
+    <text x="886" y="390" fill="#9a651b" font-size="17">Verify an outcome.</text>
+
+    <path d="M1176 315h58" stroke="#74819a" stroke-width="4" marker-end="url(#arrow)"/>
+    <rect x="1248" y="196" width="280" height="238" rx="24" fill="#fff" stroke="#cbb9e7" stroke-width="2"/>
+    <circle cx="1288" cy="238" r="23" fill="#7651a8"/><text x="1288" y="246" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">4</text>
+    <text x="1326" y="246" fill="#1e3158" font-size="23" font-weight="700">Result</text>
+    <text x="1278" y="300" fill="#52627a" font-size="19">Passed / failed</text>
+    <text x="1278" y="332" fill="#52627a" font-size="19">with useful evidence</text>
+    <text x="1278" y="390" fill="#7651a8" font-size="17">Review the report.</text>
+  </g>
+</svg>
