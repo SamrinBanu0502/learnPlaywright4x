@@ -232,6 +232,29 @@ unnecessary repeated actions.
 is a starting point. A maintainable test should use stable locators and verify
 business behavior rather than simply replaying every recorded click.
 
+### Codex and Playwright Codegen
+
+**Codex** is an AI coding assistant from OpenAI that can help developers
+understand, write, refactor, review, and explain code. It works from prompts
+and repository context, and it can assist with tasks such as designing a test,
+fixing a failing locator, or explaining Playwright APIs.
+
+**Playwright Codegen** is a different tool. It is part of Playwright and
+records browser interactions, generating a starting script for a test.
+
+| Tool | Main purpose | Example use |
+| --- | --- | --- |
+| Codex | AI-assisted coding and explanation | Ask it to explain a failing test or suggest a stable locator |
+| Playwright Codegen | Record browser actions | Open a page, click and fill controls, and generate recorded test actions |
+
+Codex can help review or improve code after Codegen has recorded it, but it
+does not replace Playwright's browser recording workflow. Always review AI
+suggestions and run tests before accepting them.
+
+![Comparison of Codex and Playwright Codegen roles](docs/images/codex-codegen-comparison.svg)
+
+*Codex assists with coding decisions; Playwright Codegen records browser interactions.*
+
 ![Codegen test review checklist for locators, assertions, waits, and cleanup](docs/images/codegen-review.svg)
 
 *A recorded script is a draft: keep stable locators, explicit assertions, and only the actions required by the scenario.*
